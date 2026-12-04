@@ -637,7 +637,7 @@ def dagma_nonlinear(X,
                                mu = mu, 
                                s = s_cur)
             if success is False:
-                model.load_state_dict(model_copy.state_dict().copy()).to(device)
+                model.load_state_dict(model_copy.state_dict())
                 optimizer_options_config['lr']  *= 0.5 
                 optimizer_options_settings['lr_decay'] = True
                 if optimizer_options_config['lr'] < 1e-10:
